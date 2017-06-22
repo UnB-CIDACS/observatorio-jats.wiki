@@ -18,4 +18,8 @@ A **comunidade mantenedora deste projeto** é formada por dois grupos, a exemplo
 ## Conclusões
 ...
  
+---
+
+https://docs.google.com/spreadsheets/d/1-URKTPY1t4o5SIhbuXGCd2mrcnrkH048IbktEU_kl3M/edit#gid=0
+
 
