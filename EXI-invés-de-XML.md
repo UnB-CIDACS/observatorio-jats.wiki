@@ -12,3 +12,5 @@ Atenção, o XSD completo do [](https://jats.nlm.nih.gov/publishing/) se encontr
 
 
 NOTA: justificativas e comparativos de uso do EXI, http://www.agiledelta.com/product_efx_fi_comp.html
+
+Em exposição de [large files](https://git-lfs.github.com/), sugere-se `tar` de EXI, com por exemplo todos os fascículos de uma revista XML (PMC ou SciELO). 
