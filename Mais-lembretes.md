@@ -3,4 +3,6 @@
 
 * A melhor forma de depurar listas de referências é o Crossref, que oferece [ótima API aqui](https://github.com/CrossRef/rest-api-doc/blob/master/rest_api.md). Com por exemplo  título/ano, ou auto(es)/ano, fica fácil fazer consulta com uma query.
 
+* Marketing nos eventos: *"Vai dar Zika? [QRcode] Pergunte ao JATS!"*, ou *"123... JATS! [QRcode]  Resolve"*.
+
 
