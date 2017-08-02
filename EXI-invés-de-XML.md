@@ -6,5 +6,9 @@ Resumidamente `EXI = asBinary(XML + XMLSchema)`. Quando indicamos a DTD ou XSD (
 
 Testes realizados com http://exificient.github.io/java/
 Precisei do   `apt install openjdk-8-jre-headless` para rodar jar baixado de https://github.com/exificient
+Testei apenas com a GUI, `java -jar exificient-gui-jar-with-dependencies.jar`. Falta testar via comando de linha, com opções de uso do XSD e compressão integral.
+
+Atenção, o XSD completo do [](https://jats.nlm.nih.gov/publishing/) se encontra em [jats.nlm.nih.gov/publishing/1.1](https://jats.nlm.nih.gov/publishing/1.1/), baixar completo (com MathML) de [publishing/1.1/xsd](https://jats.nlm.nih.gov/publishing/1.1/xsd.html).
+
 
 NOTA: justificativas e comparativos de uso do EXI, http://www.agiledelta.com/product_efx_fi_comp.html
