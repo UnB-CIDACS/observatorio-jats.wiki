@@ -2,8 +2,19 @@
 ## Criando base
 ```
 PGPASSWORD=postgres psql -h localhost -U postgres
-CREATE DATABASE obsjats;
+CREATE DATABASE obsjats 
+   WITH OWNER = postgres
+        ENCODING = 'UTF8'
+        TABLESPACE = pg_default
+        LC_COLLATE = 'pt_BR.UTF-8'
+        LC_CTYPE = 'pt_BR.UTF-8'
+	CONNECTION LIMIT = -1
+        TEMPLATE template0;
 \q
+
+## caso exista um dump mais simples é 
+gunzip -c dump.sql.gz | psql -h localhost -U postgres obsjats 
+# opcional rm dump.sql.gz
 ```
 
 Ver `step01-tests.sql`....
