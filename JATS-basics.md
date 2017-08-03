@@ -42,3 +42,10 @@ Detalhes de xpath e uso de namespace, ver [postgresql.org/docs/current/static/fu
 
 Se `PGPASSWORD=postgres psql` está funcionando, então é sinal que algo mais simples funcionaria, ver nos tutoriais [env vars](https://www.postgresql.org/docs/9.1/static/libpq-envars.html) e [pgpass](https://www.postgresql.org/docs/current/static/libpq-pgpass.html), validos para o terminal [psql](https://www.postgresql.org/docs/8.3/static/app-psql.html).
 
+```
+# se já existir use nano ~/.pgpass
+cat > ~/.pgpass
+localhost:5432:postgres:postgres:postgres
+# digite ^D para sair do cat
+chmod 0600 ~/.pgpass
+```
