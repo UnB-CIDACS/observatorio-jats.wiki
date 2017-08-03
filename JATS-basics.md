@@ -26,3 +26,8 @@ select char_length(xcontent::text) as n,id, xpath('//front//article-title', xcon
 ```
 
 Detalhes de xpath e uso de namespace, ver [postgresql.org/docs/current/static/functions-xml](https://www.postgresql.org/docs/current/static/functions-xml.html)...
+
+## PostgreSQL
+
+Se `PGPASSWORD=postgres psql` está funcionando, então é sinal que algo mais simples funcionaria, ver nos tutoriais [env vars](https://www.postgresql.org/docs/9.1/static/libpq-envars.html) e [pgpass](https://www.postgresql.org/docs/current/static/libpq-pgpass.html), validos para o terminal [psql](https://www.postgresql.org/docs/8.3/static/app-psql.html).
+
