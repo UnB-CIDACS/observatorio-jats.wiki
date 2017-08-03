@@ -24,3 +24,5 @@ PGPASSWORD=postgres psql -h localhost -U postgres obsjats -c "insert into t (xco
 select char_length(xcontent::text) as n,id, xpath('//front//article-title', xcontent) from t
 
 ```
+
+Detalhes de xpath e uso de namespace, ver [postgresql.org/docs/current/static/functions-xml](https://www.postgresql.org/docs/current/static/functions-xml.html)...
