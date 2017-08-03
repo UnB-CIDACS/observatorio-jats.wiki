@@ -1,0 +1,26 @@
+
+## Criando base
+```
+PGPASSWORD=postgres psql -h localhost -U postgres
+CREATE DATABASE obsjats;
+\q
+```
+
+Ver `step01-tests.sql`....
+
+
+## Table a e inserindo xml
+
+```sql
+create table t (
+  id serial NOT NULL PRIMARY KEY,
+  xcontent xml
+);
+```
+
+```sh
+PGPASSWORD=postgres psql -h localhost -U postgres obsjats -c "insert into t (xcontent) values ('`cat ../jats_bk/0074-0276/0074-02762008000500017.xml |  sed -e \"s/'/''/g\"`');"
+
+select char_length(xcontent::text) as n,id, xpath('//front//article-title', xcontent) from t
+
+```
