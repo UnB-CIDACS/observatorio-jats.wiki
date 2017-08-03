@@ -61,3 +61,19 @@ localhost:5432:postgres:postgres:postgres
 # digite ^D para sair do cat
 chmod 0600 ~/.pgpass
 ```
+
+
+Para migrar dados podemos usar a estratégia do [kx_csv2foreign_tables](https://github.com/datasets-br/state-codes/blob/master/kx_csv2foreign_tables.sql) ou pegando localmente os dados no shell,
+
+```sh
+PGPASSWORD=postgres psql -h localhost -U postgres obsjats -c \
+   "copy mytable from STDIN with delimiter as ','" \
+   < ./state-codes/data/br-state-codes.csv
+```
+
+
+
+  
+
+
+
