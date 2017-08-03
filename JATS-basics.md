@@ -39,8 +39,6 @@ select char_length(xcontent::text) as n,id, xpath('//front//article-title', xcon
 Detalhes de xpath e uso de namespace, ver [postgresql.org/docs/current/static/functions-xml](https://www.postgresql.org/docs/current/static/functions-xml.html)...
 
 ```perl
-  GNU nano 2.5.3                                    File: lix.pl                                                                     Modified  
-
 #!/usr/bin/perl -w
 
 @files = <*.xml>;
