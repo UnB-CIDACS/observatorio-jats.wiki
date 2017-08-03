@@ -25,6 +25,8 @@ Ver `step01-tests.sql`....
 ```sql
 create table t (
   id serial NOT NULL PRIMARY KEY,
+  issn int,
+  file text,  -- file or DOI
   xcontent xml
 );
 ```
@@ -42,9 +44,10 @@ Detalhes de xpath e uso de namespace, ver [postgresql.org/docs/current/static/fu
 #!/usr/bin/perl -w
 
 @files = <*.xml>;
-$p = "PGPASSWORD=postgres postgres psql -h localhost -U postgres obsjats -c";
+$p = "PGPASSWORD=postgres psql -h localhost -U postgres obsjats -c";
 foreach $file (@files) {
- print "\n\n $p \"insert into t (file,xcontent) values ('$file','\`cat $file | sed -e \"s/'/''/g\" \`')";
+ print "\n$p \"INSERT INTO t (file,xcontent) VALUES ('$file','\`cat $file | sed -e \"s/'/''/g\" \`')\"";
+ #$n--; if (!$n) {last;}
 }
 ```
 ## PostgreSQL
