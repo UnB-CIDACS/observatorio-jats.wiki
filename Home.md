@@ -1,3 +1,7 @@
 Wiki do Observatório JATS
 
-menu ao lado
+Outros links relacionados:
+
+* http://discuss.ok.org.br/5844
+* ...
+
