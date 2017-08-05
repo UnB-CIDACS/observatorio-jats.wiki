@@ -7,6 +7,8 @@ foreach ($DOIs as $doi) {
    $htm = file_get_contents("http://doi.org/$doi");  // ver primeiro  URL redirecionada
    print "\n\n-----\n$htm";
 }
+```
 
+-----
 
-``` 
+Exemplo de extração a partir do ftp PMC, em `tar -xvf comm_use.C-H.xml.tar.gz Can_J_Infect_Dis_Med_Microbiol`.
