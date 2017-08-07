@@ -1,4 +1,11 @@
 
+Dica para buscar ISSN de revistas da PLOS: http://api.plos.org/search?q=title:zika
+
+Ref. de procedimentos de recuperação de JATS no PMC: https://opendata.stackexchange.com/a/6503/1313
+
+
+----
+
 ## Criando base
 ```
 PGPASSWORD=postgres psql -h localhost -U postgres
