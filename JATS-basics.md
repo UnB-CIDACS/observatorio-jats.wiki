@@ -1,5 +1,5 @@
 
-Dica para buscar ISSN de revistas da PLOS: http://api.plos.org/search?q=title:zika
+Dica para buscar ISSN de revistas da PLOS: http://api.plos.org/search?q=title:zika ou mais detalhes em http://api.plos.org/solr/examples/
 
 Ref. de procedimentos de recuperação de JATS no PMC: https://opendata.stackexchange.com/a/6503/1313
 
