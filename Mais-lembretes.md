@@ -3,6 +3,13 @@
 
 * A melhor forma de depurar listas de referências é o Crossref, que oferece [ótima API aqui](https://github.com/CrossRef/rest-api-doc/blob/master/rest_api.md). Com por exemplo  título/ano, ou auto(es)/ano, fica fácil fazer consulta com uma query.
 
-* Marketing nos eventos: *"Vai dar Zika? [QRcode] Pergunte ao JATS!"*, ou *"1... 2, 3... JATS! [QRcode]  Resolve"*, "Tão de fake-news? Publicaram mentira? [QRcode] Lave a JATS!"
+* Links interessantes:
+ * O mesmo artigo aleatório "Successful crosses between ..." com seu XML sendo paresentado em layouts diferentes:
 
+   * PMC: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4612608/?report=classic
+   * SciELO: http://www.scielo.br/scielo.php?script=sci_arttext&pid=S1415-47572015000300353&lng=en&tlng=en
 
+ * wayta: canonização de nomes de organizações. "what are you talking about?", http://wayta.scielo.org/
+    * uma implementação PG. https://github.com/ppKrauss/sql-term
+
+ * ...
