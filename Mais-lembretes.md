@@ -12,4 +12,11 @@
  * wayta: canonização de nomes de organizações. "what are you talking about?", http://wayta.scielo.org/
     * uma implementação PG. https://github.com/ppKrauss/sql-term
 
- * ...
+ * ... Comparação e mapeamento HTML5-JATS
+   * https://jats.nlm.nih.gov/publishing/tag-library/1.1/element/sec.html
+   * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section
+   * ... https://github.com/ppKrauss/HTML5-onlyContent
+
+
+
+
