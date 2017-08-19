@@ -1,4 +1,10 @@
 
+* Complemento de metadados a partir do ISSN-L. Exemplo http://xissn.worldcat.org/webservices/xid/issn/1676-2339?method=getMetadata&format=json  retorna Title: "Diário oficial da União. Seção 1", Publisher: "Brasília : Imprensa Nacional". Recolher do primeiro item da listagem os campos "issnl" para confirmar, "publisher", "form" e "title". Para "form" ver http://xissn.worldcat.org/xissnadmin/doc/api.htm#issnmetadata (JB=Printed serial, JC=Serial distributed electronically by carrier, JD=Electronic serial distributed online, MA=Microform).
+
+
+
+
+
 * Otimo link sobre o tema *REVISÃO SISTEMÁTICA* http://blog.fastformat.co/revisao-sistematica-da-literatura-o-que-e-como-fazer/
 
 * A melhor forma de depurar listas de referências é o Crossref, que oferece [ótima API aqui](https://github.com/CrossRef/rest-api-doc/blob/master/rest_api.md). Com por exemplo  título/ano, ou auto(es)/ano, fica fácil fazer consulta com uma query.
