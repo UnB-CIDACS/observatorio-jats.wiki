@@ -1,3 +1,4 @@
+Revisar com https://github.com/ppKrauss/openCoherence/
 
 ## Tabelas e SQL-views básicas
 ![](https://yuml.me/49988b2d)
