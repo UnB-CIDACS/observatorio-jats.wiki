@@ -1,3 +1,4 @@
+(deletar,  já implementado) 
 
 ```sh
 cd /tmp
