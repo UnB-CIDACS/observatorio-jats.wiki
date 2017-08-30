@@ -1,4 +1,11 @@
 
+JATS
+
+* Full-tag samples https://www.ncbi.nlm.nih.gov/pmc/pmcdoc/tagging-guidelines/article/style.html
+* ...
+
+----
+
 * O Texture foi lançado!  [blog.scielo.org/blog/2017/08/02](http://blog.scielo.org/blog/2017/08/02/texture-um-editor-de-manuscritos-cientificos-aberto-publicado-originalmente-no-periodico-elife-em-julho2017/#.WaWjb3WGM8p)
 * Complemento de metadados a partir do ISSN-L. Exemplo http://xissn.worldcat.org/webservices/xid/issn/1676-2339?method=getMetadata&format=json  retorna Title: "Diário oficial da União. Seção 1", Publisher: "Brasília : Imprensa Nacional". Recolher do primeiro item da listagem os campos "issnl" para confirmar, "publisher", "form" e "title". Para "form" ver http://xissn.worldcat.org/xissnadmin/doc/api.htm#issnmetadata (JB=Printed serial, JC=Serial distributed electronically by carrier, JD=Electronic serial distributed online, MA=Microform).
 
