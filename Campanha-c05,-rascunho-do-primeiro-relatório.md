@@ -21,7 +21,8 @@ Na base de dados foram conseguidos por download (via API do PMC) 2405 artigos em
 
 ```
 select count(*) as n_arts from core.article;--  2405
-select count(*) from core.journal_repository; -- 14107 universo de issn's catalogado
+select count(*) from core.journal_repository
+; -- 14107 universo de issn's catalogado
 
 SELECT issn.cast(issnl) as "ISSN-L", count(*) as n 
 FROM core.vw_article_journal_repo 
@@ -29,11 +30,17 @@ GROUP BY 1
 ORDER BY 2 desc, 1
 ; -- arquivo issn_count.csv
 
-select count(*) as n_has_body FROM kx.vw_article_metas1_sql where has_body;--      2032
-select count(*) as n_has_permiss FROM kx.vw_article_metas1_sql where has_permiss;--      2032
-select count(*) as n_usefull1 FROM kx.vw_article_metas1_sql where has_body and has_permiss;--      2032
+select count(*) as n_has_body 
+FROM kx.vw_article_metas1_sql where has_body; -- 2032
 
-select count(*) as "n_hasRefs"FROM kx.vw_article_metas1_sql where n_refs>1;--      1778
+select count(*) as n_has_permiss 
+FROM kx.vw_article_metas1_sql where has_permiss; -- 2032
+
+select count(*) as n_usefull1 
+FROM kx.vw_article_metas1_sql where has_body and has_permiss; -- 2032
+
+select count(*) as "n_hasRefs" 
+FROM kx.vw_article_metas1_sql where n_refs>1; -- 1778
 
 SELECT count(*) as n_usefull2 
 FROM kx.vw_article_metas1_sql 
