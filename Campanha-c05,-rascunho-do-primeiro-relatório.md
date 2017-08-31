@@ -71,7 +71,7 @@ create view kx.vw_c05_licenseExpand AS
  SELECT id,xpath('//article/front//license', content) as xml_license
  FROM core.article 
  WHERE lib.trim2( xpath('//article/front//license//text()', content) ) 
-       IN ('All Rights Reserved.', 'Freely available online through the PNAS open access option.')
+       IN ('All Rights Reserved.', 'Freely available online through the PNAS open access option.', 'Published by the Royal Society. All rights reserved.', 'This is an open access article published under an ACS AuthorChoice License, which permits copying and redistribution of the article or any adaptations for non-commercial purposes.')
 ;
 COPY COPY (SELECT count(*) as n, array_agg(id) ids, xml_license[1]::text FROM kx.vw_c05_licenseExpand group by (xml_license[1])::text ) TO '/tmp/c05_licenses_expanded.csv' DELIMITER ',' CSV HEADER;
 ```
