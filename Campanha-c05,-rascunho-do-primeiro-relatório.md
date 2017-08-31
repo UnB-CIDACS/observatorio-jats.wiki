@@ -12,7 +12,10 @@ que resultou na [listagem `pmc_result-zikaFull-2017-08.csv`](https://github.com/
 ## Sumário das contagens ##
 
 * `n_arts=2405`
-* `n_arts=2405`
+* `n_usefull1=2032`
+* `n_usefull2=2032`
+* `n_hasRefs=1778`
+* `n_usefull2=1667`
 
 ```
 select count(*) as n_arts from core.article;--  2405
@@ -23,6 +26,17 @@ FROM core.vw_article_journal_repo
 GROUP BY 1 
 ORDER BY 2 desc, 1
 ; -- arquivo issn_count.csv
+
+select count(*) as n_has_body FROM kx.vw_article_metas1_sql where has_body;--      2032
+select count(*) as n_has_permiss FROM kx.vw_article_metas1_sql where has_permiss;--      2032
+select count(*) as n_usefull1 FROM kx.vw_article_metas1_sql where has_body and has_permiss;--      2032
+
+select count(*) as "n_hasRefs"FROM kx.vw_article_metas1_sql where n_refs>1;--      1778
+
+SELECT count(*) as n_usefull2 
+FROM kx.vw_article_metas1_sql 
+where has_body and has_permiss and n_refs>1
+;--   1667   
 ```
 
 ## Resultados parciais ##
