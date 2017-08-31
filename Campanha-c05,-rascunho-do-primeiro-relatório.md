@@ -9,6 +9,48 @@ A grosso modo o universo foi obtido de uma busca no PMC (link do engine?) com
 
 que resultou na [listagem `pmc_result-zikaFull-2017-08.csv`](https://github.com/UnB-CIDACS/observatorio-jats/blob/master/campanhas/c05-openCoherence-zika/data/pmc_result-zikaFull-2017-08.csv) de 2506 artigos.  
 
-## ... ##
+## Sumário das contagens ##
 
+* `n_arts=2405`
+* `n_arts=2405`
+
+```
+select count(*) as n_arts from core.article;--  2405
+select count(*) from core.journal_repository; -- 14107 universo de issn's catalogado
+
+SELECT issn.cast(issnl) as "ISSN-L", count(*) as n 
+FROM core.vw_article_journal_repo 
+GROUP BY 1 
+ORDER BY 2 desc, 1
+; -- arquivo issn_count.csv
+```
+
+## Resultados parciais ##
+
+Revistas com mais de 20 artigos, totalizando mais de 80% do universo de artigos no PMC.
+
+  ISSN-L   |  n  
+-----------|-----
+ 1935-2727 | 209
+ 2045-2322 | 127
+ 1080-6040 | 115
+ 1932-6203 | 106
+ 0042-9686 |  91
+ 1756-3305 |  70
+ 0027-8424 |  47
+ 0022-538X |  46
+ 1553-7366 |  41
+ 1664-302X |  41
+ 0002-9637 |  36
+ 1471-2334 |  34
+ 1999-4915 |  31
+ 1743-422X |  28
+ 1025-496X |  27
+ 2157-3999 |  26
+ 2352-3964 |  26
+ 0074-0276 |  25
+ 2150-7511 |  25
+ 2041-1723 |  24
+ 2046-1402 |  24
+ 2169-8287 |  20
 
