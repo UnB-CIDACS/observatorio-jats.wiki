@@ -7,15 +7,17 @@ A grosso modo o universo foi obtido de uma busca no PMC (link do engine?) com
 
     "zika" or "ZIKV" or "zikavirus"
 
-que resultou na [listagem `pmc_result-zikaFull-2017-08.csv`](https://github.com/UnB-CIDACS/observatorio-jats/blob/master/campanhas/c05-openCoherence-zika/data/pmc_result-zikaFull-2017-08.csv) de 2506 artigos.  
+que resultou na [listagem `pmc_result-zikaFull-2017-08.csv`](https://github.com/UnB-CIDACS/observatorio-jats/blob/master/campanhas/c05-openCoherence-zika/data/pmc_result-zikaFull-2017-08.csv) de **2506 artigos**.  
 
 ## Sumário das contagens ##
 
-* `n_arts=2405`
-* `n_usefull1=2032`
-* `n_usefull2=2032`
-* `n_hasRefs=1778`
-* `n_usefull2=1667`
+Na base de dados foram conseguidos por download (via API do PMC) 2405 artigos em JATS. Alguns full-text outros apenas front-back.
+
+* `n_arts=2405` (96% do universo inicial pesquisado)
+* `n_usefull1=2032` (84,5% de n_arts)
+* `n_usefull2=2032` (84,5% de n_arts)
+* `n_hasRefs=1778` (73,9% de n_arts)
+* `n_usefull2=1667` (69,3% de n_arts)
 
 ```
 select count(*) as n_arts from core.article;--  2405
