@@ -24,11 +24,13 @@ select count(*) as n_arts from core.article;--  2405
 select count(*) from core.journal_repository
 ; -- 14107 universo de issn's catalogado
 
-SELECT issn.cast(issnl) as "ISSN-L", count(*) as n 
-FROM core.vw_article_journal_repo 
-GROUP BY 1 
-ORDER BY 2 desc, 1
-; -- arquivo issn_count.csv
+CREATE VIEW kx.c05_issn_count1 AS
+ SELECT issn.cast(issnl) as "ISSN-L", count(*) as n 
+ FROM core.vw_article_journal_repo 
+ GROUP BY 1 
+ ORDER BY 2 desc, 1
+; -- arquivo 
+COPY (SELECT * FROM kx.c05_issn_count1) TO '/tmp/c05_issn_count1.csv' DELIMITER ',' CSV HEADER;
 
 select count(*) as n_has_body 
 FROM kx.vw_article_metas1_sql where has_body; -- 2032
@@ -45,10 +47,21 @@ FROM kx.vw_article_metas1_sql where n_refs>1; -- 1778
 SELECT count(*) as n_usefull2 
 FROM kx.vw_article_metas1_sql 
 where has_body and has_permiss and n_refs>1
-;--   1667   
+;--   1667
+
+CREATE VIEW kx.c05_licenses_used AS 
+ SELECT count(*) as n_reuse,
+       lib.trim2( xpath('//article/front//license//text()', content) ) as license
+ FROM core.article 
+ WHERE xmlexists('//article/front//license' PASSING BY REF content)
+ GROUP BY 2
+ ORDER BY 1 desc, 2
+; -- 191 tipos de licença a serem analisados
+COPY (SELECT * FROM kx.c05_licenses_used) TO '/tmp/c05_licenses_used.csv' DELIMITER ',' CSV HEADER;
 ```
 
 ## Resultados parciais ##
+Datasets em [c05-openCoherence-zika/data](https://github.com/UnB-CIDACS/observatorio-jats/tree/master/campanhas/c05-openCoherence-zika/data): `issn_count1.csv`, `licenses_used.csv`, `pmc_result-zikaFull-2017-08.csv`.
 
 Revistas com mais de 20 artigos, totalizando mais de 80% do universo de artigos no PMC.
 
