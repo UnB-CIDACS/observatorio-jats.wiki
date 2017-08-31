@@ -17,7 +17,7 @@ Na base de dados foram conseguidos por download (via API do PMC) 2405 artigos em
 * `n_usefull1=2032` (84,5% de n_arts)
 * `n_usefull2=2032` (84,5% de n_arts)
 * `n_hasRefs=1778` (73,9% de n_arts)
-* `n_usefull2=1667` (69,3% de n_arts)
+* `n_usefull3=1667` (69,3% de n_arts) intersec(n_hasRefs,n_usefull2)
 
 ```
 select count(*) as n_arts from core.article;--  2405
