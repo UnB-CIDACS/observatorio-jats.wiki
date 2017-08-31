@@ -72,7 +72,7 @@ COPY (SELECT * FROM kx.c05_licenses_used) TO '/tmp/c05_licenses_used.csv' DELIMI
 * ...
 
 ## Resultados parciais ##
-Datasets em [c05-openCoherence-zika/data](https://github.com/UnB-CIDACS/observatorio-jats/tree/master/campanhas/c05-openCoherence-zika/data): `issn_count1.csv`, `licenses_used.csv`, `pmc_result-zikaFull-2017-08.csv`.
+Dump dos _datasets_ em [c05-openCoherence-zika/data](https://github.com/UnB-CIDACS/observatorio-jats/tree/master/campanhas/c05-openCoherence-zika/data): `issn_count1.csv`, `licenses_used.csv`, `pmc_result-zikaFull-2017-08.csv`. Disponíveis também [planilha ](https://docs.google.com/spreadsheets/d/1UWjhYxrD5D2SBFFhtiT2QhiI3vG6Y2QTZ7YF7wULO0Y/).
 
 Revistas com mais de 20 artigos, totalizando mais de 80% do universo de artigos no PMC.
 
