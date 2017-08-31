@@ -49,6 +49,14 @@ FROM kx.vw_article_metas1_sql
 where has_body and has_permiss and n_refs>1
 ;--   1667
 
+SELECT count(*) "n_hasLicense" 
+FROM core.article 
+WHERE xmlexists('//article/front//license' PASSING BY REF content); -- 1811
+
+SELECT count(*) "n_hasCopyright" 
+FROM core.article 
+WHERE xmlexists('//article/front//copyright-statement' PASSING BY REF content); -- 1856
+
 CREATE VIEW kx.c05_licenses_used AS 
  SELECT count(*) as n_reuse,
        lib.trim2( xpath('//article/front//license//text()', content) ) as license
@@ -59,6 +67,9 @@ CREATE VIEW kx.c05_licenses_used AS
 ; -- 191 tipos de licença a serem analisados
 COPY (SELECT * FROM kx.c05_licenses_used) TO '/tmp/c05_licenses_used.csv' DELIMITER ',' CSV HEADER;
 ```
+## Refs apoio##
+* https://jats.nlm.nih.gov/publishing/tag-library/1.1/element/license.html
+* ...
 
 ## Resultados parciais ##
 Datasets em [c05-openCoherence-zika/data](https://github.com/UnB-CIDACS/observatorio-jats/tree/master/campanhas/c05-openCoherence-zika/data): `issn_count1.csv`, `licenses_used.csv`, `pmc_result-zikaFull-2017-08.csv`.
