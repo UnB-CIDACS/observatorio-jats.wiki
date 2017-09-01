@@ -14,41 +14,34 @@ que resultou na [listagem `pmc_result-zikaFull-2017-08.csv`](https://github.com/
 Na base de dados foram conseguidos por download (via API do PMC) 2405 artigos em JATS. Alguns full-text outros apenas front-back.
 
 * `n_arts=2405` (96% do universo inicial pesquisado)
-* `n_usefull1=2032` (84,5% de n_arts)
-* `n_usefull2=2032` (84,5% de n_arts)
+* `n_has_body=2032` e `n_has_permiss=2032` (84,5% de n_arts)
+* `n_useful1=2032` (84,5% de n_arts), contagem de  *`has_body` and `has_permiss`* 
 * `n_hasRefs=1778` (73,9% de n_arts)
-* `n_usefull3=1667` (69,3% de n_arts) intersec(n_hasRefs,n_usefull2)
+* `n_useful2=1667` (69,3% de n_arts), contagem de  *`hasRefs` and `useful1`*
 
 ```
-select count(*) as n_arts from core.article;--  2405
-select count(*) from core.journal_repository
-; -- 14107 universo de issn's catalogado
+SELECT count(*) as n_jous from core.journal_repository; -- 14107 universo de issn's catalogado
+
+SELECT count(*) as n_arts     FROM core.article;--  2405
+SELECT count(*) as n_has_body FROM kx.vw_article_metas1_sql WHERE has_body; -- 2032
+SELECT count(*) as n_has_permiss FROM kx.vw_article_metas1_sql WHERE has_permiss; -- 2032
+SELECT count(*) as n_useful1    FROM kx.vw_article_metas1_sql WHERE has_body and has_permiss; -- 2032
+SELECT count(*) as "n_hasRefs"   FROM kx.vw_article_metas1_sql WHERE n_refs>1; -- 1778
+
+SELECT count(*) as n_useful2 FROM kx.vw_article_metas1_sql 
+WHERE has_body and has_permiss and n_refs>1;--   1667
 
 CREATE VIEW kx.c05_issn_count1 AS
- SELECT issn.cast(issnl) as "ISSN-L", count(*) as n 
- FROM core.vw_article_journal_repo 
+ SELECT issn.cast(issnl) as "ISSN-L", 
+        COUNT(*) as n_arts, 
+        SUM((has_body and has_permiss and n_refs>1)::int) n_usefull2 
+ FROM core.vw_article_journal_repo -- kx.vw_article_metas1_sql
  GROUP BY 1 
  ORDER BY 2 desc, 1
-; -- arquivo 
+;
 COPY (SELECT * FROM kx.c05_issn_count1) TO '/tmp/c05_issn_count1.csv' DELIMITER ',' CSV HEADER;
 
-select count(*) as n_has_body 
-FROM kx.vw_article_metas1_sql where has_body; -- 2032
-
-select count(*) as n_has_permiss 
-FROM kx.vw_article_metas1_sql where has_permiss; -- 2032
-
-select count(*) as n_usefull1 
-FROM kx.vw_article_metas1_sql where has_body and has_permiss; -- 2032
-
-select count(*) as "n_hasRefs" 
-FROM kx.vw_article_metas1_sql where n_refs>1; -- 1778
-
-SELECT count(*) as n_usefull2 
-FROM kx.vw_article_metas1_sql 
-where has_body and has_permiss and n_refs>1
-;--   1667
-
+-- -- -- --
 SELECT count(*) "n_hasLicense" 
 FROM core.article 
 WHERE xmlexists('//article/front//license' PASSING BY REF content); -- 1811
@@ -75,11 +68,12 @@ create view kx.vw_c05_licenseExpand AS
 ;
 COPY COPY (SELECT count(*) as n, array_agg(id) ids, xml_license[1]::text FROM kx.vw_c05_licenseExpand group by (xml_license[1])::text ) TO '/tmp/c05_licenses_expanded.csv' DELIMITER ',' CSV HEADER;
 ```
-## Refs apoio##
+## Refs apoio
+
 * https://jats.nlm.nih.gov/publishing/tag-library/1.1/element/license.html
 * ...
 
-## Resultados parciais ##
+## Resultados parciais
 Dump dos _datasets_ em [c05-openCoherence-zika/data](https://github.com/UnB-CIDACS/observatorio-jats/tree/master/campanhas/c05-openCoherence-zika/data): `issn_count1.csv`, `licenses_used.csv`, `pmc_result-zikaFull-2017-08.csv`. Disponíveis também [planilha ](https://docs.google.com/spreadsheets/d/1UWjhYxrD5D2SBFFhtiT2QhiI3vG6Y2QTZ7YF7wULO0Y/).
 
 Revistas com mais de 20 artigos, totalizando mais de 80% do universo de artigos no PMC.
