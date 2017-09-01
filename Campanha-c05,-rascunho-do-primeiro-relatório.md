@@ -35,9 +35,9 @@ CREATE VIEW kx.c05_issn_count1 AS
  SELECT issn.cast(issnl) as "ISSN-L", 
         COUNT(*) as n_arts, 
         SUM((has_body and has_permiss and n_refs>1)::int) n_usefull2 
- FROM core.vw_article_journal_repo -- kx.vw_article_metas1_sql
+ FROM  kx.vw_article_metas1_sql
  GROUP BY 1 
- ORDER BY 2 desc, 1
+ ORDER BY 3 desc, 1
 ;
 COPY (SELECT * FROM kx.c05_issn_count1) TO '/tmp/c05_issn_count1.csv' DELIMITER ',' CSV HEADER;
 
