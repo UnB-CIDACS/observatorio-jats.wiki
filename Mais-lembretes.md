@@ -3,6 +3,13 @@ JATS
 
 * Full-tag samples https://www.ncbi.nlm.nih.gov/pmc/pmcdoc/tagging-guidelines/article/style.html
 * ...
+* Diversas revistas são fornecidas em XML fora do PMC, de modo que se pode confirmar a confiabilidade do XML depositado... por exemplo PLOS e beilstein, ex. http://www.beilstein-journals.org/bjoc/content/xml/1860-5397-12-276.xml
+* ..
+
+Similaridade de textos
+* Mais citado é o Similar Check, https://www.crossref.org/services/similarity-check/ . Vide parceria com http://www.ithenticate.com/products/crossref-similarity-check
+
+* Ver também, demo, https://www.quetext.com/
 
 ----
 
