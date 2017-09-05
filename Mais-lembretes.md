@@ -37,5 +37,7 @@ Similaridade de textos
    * ... https://github.com/ppKrauss/HTML5-onlyContent
 
 
+## Licensas
 
+* fornecedor do Github https://choosealicense.com/appendix/
 
