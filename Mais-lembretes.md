@@ -1,3 +1,6 @@
+
+Origem do Observatório JATS: https://github.com/ppKrauss/giaia-compilacao
+
 validação e filtros para relato de validação: Schematron, http://jats4r.org/schematron-a-handy-xml-tool-thats-not-just-for-villains
 
 JATS
