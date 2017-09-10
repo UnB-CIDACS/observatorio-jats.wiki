@@ -1,5 +1,6 @@
 
 Origem do Observatório JATS: https://github.com/ppKrauss/giaia-compilacao
+marcacao extra para identificação de locais e de espécies. https://zenodo.org/record/804247#.WbSlRnWGM8o
 
 validação e filtros para relato de validação: Schematron, http://jats4r.org/schematron-a-handy-xml-tool-thats-not-just-for-villains
 
