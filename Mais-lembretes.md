@@ -1,3 +1,8 @@
+* Planilha para preview das familias e para revisão das escalas de openness, [aqui](https://docs.google.com/spreadsheets/d/1kPSKTyK9Vo4wbI9D1U5UJ3WKeTaWBU17vzzx0CHBR-4/edit#gid=1857539945)
+
+* IMPORTANTE https://www.ncbi.nlm.nih.gov/books/NBK159964/
+
+----
 
 Origem do Observatório JATS: https://github.com/ppKrauss/giaia-compilacao
 marcacao extra para identificação de locais e de espécies. https://zenodo.org/record/804247#.WbSlRnWGM8o
