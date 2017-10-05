@@ -114,38 +114,18 @@ select count(*) from amostra1_limpo group by 1 ;
 -- P=N::float/count(*)::float
 
 VACUUM FULL;
-select * from amostra1_limpo TABLESAMPLE BERNOULLI(1.5*N/TOT) limit N;
 
--- CREATE TYPE dup_result AS (f1 int, f2 text);
-
-CREATE FUNCTION dup(int) RETURNS TABLE(f1 int, f2 text)
-    AS $$ SELECT $1, CAST($1 AS text) || ' is text' $$
-    LANGUAGE SQL;
-
-SELECT * FROM dup(42);
-
-CREATE OR REPLACE FUNCTION report_get_countries_new (starts_with text
-                                                   , ends_with   text = NULL)
-  RETURNS SETOF lookups.countries AS
-$func$
-DECLARE
-   sql text := 'SELECT * FROM lookups.countries WHERE country_name >= $1';
-BEGIN
-   IF ends_with IS NOT NULL THEN
-      sql := sql || ' AND country_name <= $2';
-   END IF;
-
-   RETURN QUERY EXECUTE sql
-   USING starts_with, ends_with;
-END
-$func$ LANGUAGE plpgsql;
--- the rest is default settings
-
-  RETURN QUERY EXECUTE format(
-    'SELECT the_integer_field FROM %I WHERE %I NOT IN (%L,  %L)',
-                                   tname,   cname,    'AK', 'CK'
-  );
-
+-- 1.3*N/TOT ...  limit N;
+-- precisa retornar mesmo tipo
+CREATE or replace FUNCTION amostra1_limpo_get(bigint) RETURNS SETOF amostra1_limpo AS $$ 
+   SELECT * 
+   FROM amostra1_limpo 
+        TABLESAMPLE BERNOULLI( ROUND(120.0*$1::float/(select count(*) from amostra1_limpo)::float) ) LIMIT $1;
+$$ LANGUAGE SQL;
+-- opcao dinamica. RETURN QUERY EXECUTE format(
+--    'SELECT * FROM %I  ... TABLESAMPLE BERNOULLI((select count(*) from %I)) ', 
+--   tname,   120, tname,    
+-- );
 
 -- simpson2
 
