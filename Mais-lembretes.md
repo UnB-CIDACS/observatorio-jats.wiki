@@ -50,3 +50,7 @@ Similaridade de textos
 
 * fornecedor do Github https://choosealicense.com/appendix/
 
+## Outros conceitos
+
+* _Cyberinfrastructure_ https://en.wikipedia.org/wiki/Cyberinfrastructure
+* Proveniência de dados: [cadeia de custódia](https://en.wikipedia.org/wiki/Chain_of_custody), [fungibilidade](https://pt.wikipedia.org/wiki/Fungibilidade)
